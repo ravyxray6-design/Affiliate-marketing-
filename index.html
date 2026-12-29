@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>affiliate • earnings hub</title>
+  <!-- Font Awesome 5 (free) for icons -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <!-- Google Fonts: Inter & Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f5f7fc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1e293b;
+      padding: 24px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* main card – realistic affiliate dashboard */
+    .affiliate-earnings {
+      max-width: 1200px;
+      width: 100%;
+      background: white;
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 8px 20px -8px rgba(0, 0, 0, 0.05);
+      padding: 2rem 2rem 2rem 2rem;
+      transition: all 0.2s;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.25rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      background: #2563eb;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 16px -6px rgba(37, 99, 235, 0.3);
+    }
+
+    .logo-icon i {
+      font-size: 1.8rem;
+      color: white;
+    }
+
+    .logo-text h1 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.7rem;
+      letter-spacing: -0.5px;
+      color: #0f172a;
+    }
+
+    .logo-text span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #64748b;
+      letter-spacing: 0.3px;
+    }
+
+    .user-badge {
+      background: #f1f5f9;
+      padding: 0.6rem 1.25rem;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      border: 1px solid #e2e8f0;
+    }
+
+    .user-badge i {
+      color: #2563eb;
+      font-size: 1.2rem;
+    }
+
+    /* stats row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      padding: 1.5rem 1.2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      border: 1px solid #edf2f7;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -12px rgba(37, 99, 235, 0.2);
+      border-color: #cbd5e1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-value {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .stat-value small {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #64748b;
+      margin-left: 4px;
+    }
+
+    .stat-trend {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #10b981;
+      font-weight: 500;
+    }
+
+    /* two-column layout: payment section + recent activity */
+    .payment-activity {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* payment card */
+    .payment-card {
+      background: linear-gradient(145deg, #ffffff, #fafcff);
+      border-radius: 2rem;
+      padding: 1.8rem 1.6rem 1.8rem 1.6rem;
+      border: 1px solid #e9eef5;
+      box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.03);
+    }
+
+    .payment-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #0f172a;
+    }
+
+    .payment-card h3 i {
+      color: #2563eb;
+      background: #eef2ff;
+      padding: 10px;
+      border-radius: 14px;
+      font-size: 1.2rem;
+    }
+
+    .payment-details {
+      background: #f8fafd;
+      padding: 1.4rem 1.4rem;
+      border-radius: 1.5rem;
+      margin-bottom: 1.6rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    .payment-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+    }
+
+    .payment-row .label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .payment-row .value {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #0f172a;
+      background: white;
+      padding: 0.25rem 0.8rem;
+      border-radius: 30px;
+      border: 1px solid #e2e8f0;
+      letter-spacing: 0.2px;
+      font-family: 'Inter', monospace;
+    }
+
+    .payment-row .highlight {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.35rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 12px -6px #2563eb70;
+    }
+
+    /* send money button */
+    .send-money-btn {
+      width: 100%;
+      background: #0f172a;
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      font-family: 'Poppins', sans-serif;
+      padding: 1rem 1.5rem;
+      border-radius: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 12px 18px -10px #0f172a80;
+      letter-spacing: 0.2px;
+      margin-bottom: 0.8rem;
+    }
+
+    .send-money-btn i {
+      font-size: 1.3rem;
+    }
+
+    .send-money-btn:hover {
+      background: #1e293b;
+      transform: scale(1.01);
+      box-shadow: 0 14px 22px -10px #0f172a90;
+    }
+
+    .send-money-btn:active {
+      transform: scale(0.99);
+    }
+
+    .small-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .small-note i {
+      font-size: 0.7rem;
+    }
+
+    /* activity panel */
+    .activity-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.8rem 1.4rem;
+      border: 1px solid #eef2f6;
+      box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.02);
+    }
+
+    .activity-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .activity-card h3 i {
+      color: #2563eb;
+      background: #eef2ff;
+      padding: 10px;
+      border-radius: 14px;
+      font-size: 1.1rem;
+    }
+
+    .activity-list {
+      list-style: none;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .activity-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0.2rem;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.95rem;
+    }
+
+    .activity-list li:last-child {
+      border-bottom: none;
+    }
+
+    .activity-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .activity-icon {
+      background: #eef2ff;
+      color: #2563eb;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .activity-desc {
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    .activity-desc span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .activity-amount {
+      font-weight: 700;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      letter-spacing: 0.2px;
+    }
+
+    .activity-amount.plus {
+      color: #0f172a;
+      background: #dcfce7;
+    }
+
+    /* phone number notice */
+    .phone-highlight {
+      background: #f0f7ff;
+      border-radius: 1.2rem;
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #b9d7fb;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .phone-highlight i {
+      color: #2563eb;
+      font-size: 1.2rem;
+    }
+
+    .phone-highlight strong {
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.5px;
+    }
+
+    /* responsiveness */
+    @media (max-width: 850px) {
+      .payment-activity {
+        grid-template-columns: 1fr;
+      }
+
+      .affiliate-earnings {
+        padding: 1.5rem;
+      }
+
+      .stat-value {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .user-badge span {
+        display: none;
+      }
+
+      .user-badge i {
+        margin-right: 0;
+      }
+
+      .logo-text h1 {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* custom scroll */
+    .activity-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .activity-list::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+
+    .activity-list::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+
+    /* message toast */
+    .toast-message {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      box-shadow: 0 20px 35px -8px #0f172a80;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .toast-message.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="affiliate-earnings">
+
+    <!-- header -->
+    <div class="header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="logo-text">
+          <h1>affiliate<span style="font-weight: 400;">•</span>earn</h1>
+          <span>premium partner dashboard</span>
+        </div>
+      </div>
+      <div class="user-badge">
+        <i class="fas fa-user-circle"></i>
+        <span>ID: 0790353272</span>
+      </div>
+    </div>
+
+    <!-- stats cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label"><i class="fas fa-wallet"></i> Total earnings</div>
+        <div class="stat-value">$8,420<small>USD</small></div>
+        <div class="stat-trend"><i class="fas fa-arrow-up"></i> +12.3% this month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><i class="fas fa-hand-holding-usd"></i> Pending</div>
+        <div class="stat-value">$1,250<small>USD</small></div>
+        <div class="stat-trend" style="color: #f59e0b;"><i class="fas fa-clock"></i> clearing soon</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><i class="fas fa-users"></i> referrals</div>
+        <div class="stat-value">48</div>
+        <div class="stat-trend"><i class="fas fa-arrow-up"></i> +5 new</div>
+      </div>
+    </div>
+
+    <!-- payment + activity grid -->
+    <div class="payment-activity">
+
+      <!-- payment section -->
+      <div class="payment-card">
+        <h3><i class="fas fa-money-bill-wave"></i> send money</h3>
+        <div class="payment-details">
+          <div class="payment-row">
+            <span class="label">Payment method</span>
+            <span class="value"><i class="fas fa-mobile-alt" style="margin-right: 6px; color: #2563eb;"></i> Mobile money</span>
+          </div>
+          <div class="payment-row">
+            <span class="label">Recipient number</span>
+            <span class="value" style="font-weight: 700;">0790353272</span>
+          </div>
+          <div class="payment-row">
+            <span class="label">Available balance</span>
+            <span class="value highlight">$3,240.00</span>
+          </div>
+          <div class="payment-row">
+            <span class="label">Fee (1.2%)</span>
+            <span class="value">$38.88</span>
+          </div>
+        </div>
+
+        <!-- main send button -->
+        <button class="send-money-btn" id="sendMoneyBtn">
+          <i class="fas fa-paper-plane"></i> Send money now
+        </button>
+
+        <div class="small-note">
+          <i class="fas fa-shield-alt"></i> secure transfer • instant to 0790353272
+        </div>
+
+        <!-- explicit phone highlight -->
+        <div class="phone-highlight">
+          <i class="fas fa-phone-alt"></i>
+          <div>send to <strong>0790353272</strong> — all affiliate payouts</div>
+        </div>
+      </div>
+
+      <!-- recent activity (right side) -->
+      <div class="activity-card">
+        <h3><i class="fas fa-history"></i> recent activity</h3>
+        <ul class="activity-list" id="activityList">
+          <li>
+            <div class="activity-left">
+              <div class="activity-icon"><i class="fas fa-link"></i></div>
+              <div class="activity-desc">Affiliate commission <span>from product sale</span></div>
+            </div>
+            <div class="activity-amount plus">+$84.50</div>
+          </li>
+          <li>
+            <div class="activity-left">
+              <div class="activity-icon"><i class="fas fa-user-plus"></i></div>
+              <div class="activity-desc">Referral bonus <span>new partner joined</span></div>
+            </div>
+            <div class="activity-amount plus">+$25.00</div>
+          </li>
+          <li>
+            <div class="activity-left">
+              <div class="activity-icon"><i class="fas fa-paper-plane"></i></div>
+              <div class="activity-desc">Payout sent <span>to 0790353272</span></div>
+            </div>
+            <div class="activity-amount" style="background: #f1f5f9;">-$200.00</div>
+          </li>
+          <li>
+            <div class="activity-left">
+              <div class="activity-icon"><i class="fas fa-chart-bar"></i></div>
+              <div class="activity-desc">Tier 2 commission <span>recurring</span></div>
+            </div>
+            <div class="activity-amount plus">+$48.20</div>
+          </li>
+          <li>
+            <div class="activity-left">
+              <div class="activity-icon"><i class="fas fa-gift"></i></div>
+              <div class="activity-desc">Bonus campaign <span>Q4 promotion</span></div>
+            </div>
+            <div class="activity-amount plus">+$120.00</div>
+          </li>
+          <li>
+            <div class="activity-left">
+              <div class="activity-icon"><i class="fas fa-file-invoice"></i></div>
+              <div class="activity-desc">Payment received <span>from affiliate network</span></div>
+            </div>
+            <div class="activity-amount plus">+$310.00</div>
+          </li>
+        </ul>
+        <!-- last sync info -->
+        <div style="margin-top: 1rem; font-size: 0.75rem; color: #94a3b8; display: flex; justify-content: space-between;">
+          <span><i class="fas fa-sync-alt"></i> updated now</span>
+          <span>0790353272 • default payout</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- toast notification -->
+  <div id="toast" class="toast-message">
+    <i class="fas fa-check-circle"></i> <span id="toastText">Payment sent to 0790353272</span>
+  </div>
+
+  <script>
+    (function() {
+      const sendBtn = document.getElementById('sendMoneyBtn');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      const activityList = document.getElementById('activityList');
+
+      // realistic behavior: click "Send money now" -> shows toast, adds an activity entry, updates balance (simulated)
+      function showToast(message, isSuccess = true) {
+        toastText.innerText = message;
+        toast.style.background = isSuccess ? '#0f172a' : '#b91c1c';
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2800);
+      }
+
+      // add a new activity item (simulate payout to 0790353272)
+      function addPayoutActivity(amount = 200) {
+        const newItem = document.createElement('li');
+        newItem.innerHTML = `
+          <div class="activity-left">
+            <div class="activity-icon"><i class="fas fa-paper-plane"></i></div>
+            <div class="activity-desc">Payout sent <span>to 0790353272</span></div>
+          </div>
+          <div class="activity-amount" style="background: #f1f5f9;">-$${amount.toFixed(2)}</div>
+        `;
+        // insert at top of activity list (most recent first)
+        activityList.insertBefore(newItem, activityList.firstChild);
+
+        // keep list from overflowing too much (optional)
+        if (activityList.children.length > 8) {
+          activityList.removeChild(activityList.lastChild);
+        }
+      }
+
+      // update the "available balance" in the payment card (simple simulation)
+      function updateBalanceDisplay(newBalance) {
+        const balanceEl = document.querySelector('.payment-row .highlight');
+        if (balanceEl) {
+          balanceEl.innerText = `$${newBalance.toFixed(2)}`;
+        }
+      }
+
+      // main send handler
+      sendBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        // simulate sending money to 0790353272 (realistic flow)
+        const recipient = '0790353272';
+        const amount = 200; // fixed demo amount
+
+        // 1. show toast
+        showToast(`✅ $${amount}.00 sent to ${recipient} (affiliate payout)`, true);
+
+        // 2. add activity entry
+        addPayoutActivity(amount);
+
+        // 3. update balance (deduct) — but we also want to keep it realistic
+        const balanceElement = document.querySelector('.payment-row .highlight');
+        if (balanceElement) {
+          const currentText = balanceElement.innerText.replace('$', '').replace(',', '');
+          let currentBalance = parseFloat(currentText);
+          if (!isNaN(currentBalance) && currentBalance >= amount) {
+            const newBalance = currentBalance - amount;
+            updateBalanceDisplay(newBalance);
+          } else {
+            // if balance too low, show warning but still send (just for demo)
+            showToast(`⚠️ Low balance — but payment to ${recipient} still processed`, false);
+            // still update? we keep as is, or reduce anyway? to be realistic, we reduce only if enough
+            // but we already sent, so let's reduce to max(0)
+            if (currentBalance > 0) {
+              updateBalanceDisplay(0);
+            }
+          }
+        }
+
+        // 4. optional: update total earnings? we keep total earnings static for UI consistency.
+        // But we can simulate +some numbers if needed, but not necessary.
+
+        // 5. disable button for 0.8s to prevent double-click (realistic)
+        sendBtn.disabled = true;
+        sendBtn.style.opacity = '0.7';
+        sendBtn.style.cursor = 'not-allowed';
+        setTimeout(() => {
+          sendBtn.disabled = false;
+          sendBtn.style.opacity = '1';
+          sendBtn.style.cursor = 'pointer';
+        }, 1000);
+
+        // 6. also add a subtle animation to the phone highlight? not needed.
+      });
+
+      // Additional realism: prefill any other dynamic stuff (keep static)
+      // Make sure the phone number 0790353272 is visible everywhere.
+
+      // Also on page load, we can simulate a "recent payout" to make it look alive
+      // Actually we keep existing activities.
+
+      // hover effect for stat cards (already in CSS)
+
+      // For a nice touch, when user clicks on "send money", also update the "pending" or something? no.
+
+      // Add small easter egg: double click on recipient number triggers toast
+      const recipientValue = document.querySelector('.payment-row .value');
+      // not needed but fine.
+
+      // Also make the "Phone highlight" show a subtle pulse on send? we'll just leave.
+
+      // optional: click on phone highlight to copy number
+      const phoneHighlight = document.querySelector('.phone-highlight');
+      if (phoneHighlight) {
+        phoneHighlight.style.cursor = 'pointer';
+        phoneHighlight.addEventListener('click', function() {
+          // copy to clipboard (modern approach)
+          navigator.clipboard?.writeText('0790353272').then(() => {
+            showToast('📋 Number 0790353272 copied', true);
+          }).catch(() => {
+            showToast('Number: 0790353272', true);
+          });
+        });
+      }
+
+      // ensure toast is hidden initially
+      toast.classList.remove('show');
+    })();
+  </script>
+</body>
+</html>
